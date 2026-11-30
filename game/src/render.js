@@ -38,13 +38,14 @@ function drawGround(ctx, world) {
     ctx.fillRect(0, 0, WORLD_W, WORLD_H);
     ctx.globalAlpha = 1;
   }
-  ctx.fillStyle = PALETTE.grass;
-  for (let i = 0; i < 5; i++) {
-    const x = (i * 277 + 90) % WORLD_W;
-    const y = (i * 173 + 240) % WORLD_H;
-    ctx.globalAlpha = 0.1;
+  // Meadow patches: small and low, so the field reads as ground rather than plates.
+  for (let i = 0; i < 7; i++) {
+    const x = (i * 233 + 140) % WORLD_W;
+    const y = (i * 191 + 180) % WORLD_H;
+    ctx.globalAlpha = 0.18;
+    ctx.fillStyle = PALETTE.leaf;
     ctx.beginPath();
-    ctx.ellipse(x, y, 110, 62, i * 0.7, 0, Math.PI * 2);
+    ctx.ellipse(x, y, 58, 34, i * 0.7, 0, Math.PI * 2);
     ctx.fill();
     ctx.globalAlpha = 1;
   }
@@ -119,9 +120,9 @@ function drawNode(ctx, node, world) {
     ctx.fillRect(node.x - 3, node.y - 4, 6, 16);
     ctx.fillStyle = PALETTE.leaf;
     ctx.beginPath();
-    ctx.arc(node.x + sway, node.y - 14, 13, 0, Math.PI * 2);
-    ctx.arc(node.x - 9 + sway, node.y - 6, 9, 0, Math.PI * 2);
-    ctx.arc(node.x + 9 + sway, node.y - 6, 9, 0, Math.PI * 2);
+    ctx.arc(node.x + sway, node.y - 16, 15, 0, Math.PI * 2);
+    ctx.arc(node.x - 11 + sway, node.y - 6, 10, 0, Math.PI * 2);
+    ctx.arc(node.x + 11 + sway, node.y - 6, 10, 0, Math.PI * 2);
     ctx.fill();
     ctx.fillStyle = PALETTE.ink;
     ctx.globalAlpha = 0.18;
@@ -372,7 +373,11 @@ function drawHud(ctx, world, player, ui) {
   ctx.globalAlpha = 1;
   text(ctx, ui.prompt, 640, 705, PALETTE.cream, FONT, 'center');
   if (ui.msgTicks > 0 && ui.message !== '') {
-    text(ctx, ui.message, 640, 678, PALETTE.paper, SMALL, 'center');
+    ctx.fillStyle = PALETTE.ink;
+    ctx.globalAlpha = 0.5;
+    ctx.fillRect(392, 660, 496, 20);
+    ctx.globalAlpha = 1;
+    text(ctx, ui.message, 640, 675, PALETTE.cream, SMALL, 'center');
   }
 }
 

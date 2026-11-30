@@ -73,7 +73,7 @@ export function stageShot(world, player, shades, ui, name) {
   }
 
   if (name === 'build') {
-    setClock(world, 1480);
+    setClock(world, 1520);
     player.x = 620;
     player.y = 470;
     player.wood = 1;
